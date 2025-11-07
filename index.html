@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pratham Developers — Development & Construction</title>
+  <meta name="description" content="Pratham Developers — 20+ years in development, construction, and consulting with 18+ completed projects." />
+  <style>
+    :root{ --bg:#0f172a; --ink:#e2e8f0; --muted:#a8b3cf; --card:#0b1220; --stroke:#22304a; --accent:#22c55e; --accent-ink:#062b14 }
+    *{ box-sizing:border-box }
+    body{ margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif; color:var(--ink); background:linear-gradient(180deg,#0b1220,#0f172a 40%,#0c1326) }
+
+    .splash{
+      position:fixed; inset:0; background:radial-gradient(1200px 800px at 50% -10%, #152243 0%, #0f172a 50%, #0b1220 100%);
+      display:grid; place-items:center; z-index:9999; opacity:1; transition:opacity .7s cubic-bezier(.6,.1,.7,1);
+    }
+    .splash__logo{ width:min(160px,40vw); aspect-ratio:1/1; display:grid; place-items:center; background:#0b1220; border:1px solid var(--stroke); border-radius:24px; box-shadow:0 10px 40px rgba(0,0,0,.35)}
+    .splash__logo img{ width:65%; height:auto }
+    /* Removed h1 styling from splash logo as text removed */
+    .splash--hide{ opacity:0; pointer-events:none }
+    @media (prefers-reduced-motion: reduce){ .splash{ transition:none } }
+
+    header{ position:sticky; top:0; z-index:50; backdrop-filter:blur(8px); background:#0f172acc; border-bottom:1px solid var(--stroke) }
+    .bar{ max-width:1200px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px }
+    nav{ margin-left:auto; display:flex; gap:14px }
+    nav a{ color:#cbd5e1; text-decoration:none; padding:8px 10px; border-radius:8px; cursor:pointer }
+    nav a:hover, nav a.active{ background:#111a33; color:#fff }
+
+    .hero{ max-width:1200px; margin:32px auto 12px; padding:0 20px }
+    .hero h1{ margin:0 0 8px; font-size:clamp(28px,5vw,54px) }
+    .hero p{ color:var(--muted); margin:0 0 16px }
+    .stats{ display:flex; gap:18px; margin-bottom:18px }
+    .stat{ padding:12px 14px; border:1px solid var(--stroke); border-radius:12px; background:var(--card) }
+    .stat strong{ font-size:20px }
+
+    .section{ max-width:1200px; margin:30px auto; padding:0 20px }
+    .card{ background:var(--card); border:1px solid var(--stroke); border-radius:14px; padding:18px }
+
+    .carousel-wrap{ position:relative }
+    .carousel{ display:grid; grid-auto-flow:column; grid-auto-columns:100%; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; border-radius:16px; border:1px solid var(--stroke); background:#050a18 }
+    .slide{ position:relative; height:min(420px,60vh); scroll-snap-align:center; overflow:hidden }
+    .slide img{ width:100%; height:100%; object-fit:cover; object-position:center }
+    .caption{ position:absolute; left:0; right:0; bottom:0; padding:12px 14px; color:#e5edf9; background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 40%,rgba(0,0,0,.75) 100%); font-weight:600; letter-spacing:.3px; display:flex; justify-content:space-between; align-items:flex-end; gap:12px }
+    .controls{ position:absolute; right:12px; top:12px; z-index:2; display:flex; gap:10px }
+    .ctrl{ width:38px; height:38px; display:grid; place-items:center; border-radius:10px; border:1px solid var(--stroke); background:#0b1220aa; color:#fff; backdrop-filter:blur(6px) }
+    .dots{ display:flex; gap:6px; justify-content:center; margin-top:10px }
+    .dot{ width:8px; height:8px; border-radius:999px; background:#33425f }
+    .dot.is-active{ background:var(--accent) }
+
+    .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px }
+    .tab{ appearance:none; border:1px solid var(--stroke); background:var(--card); color:var(--ink); padding:8px 12px; border-radius:10px; cursor:pointer }
+    .tab[aria-selected="true"]{ background:var(--accent); color:var(--accent-ink); border-color:#1aa24f }
+
+    .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+    .tile{ border:1px solid var(--stroke); border-radius:12px; overflow:hidden; background:var(--card); cursor:pointer }
+    .tile img{ width:100%; height:220px; object-fit:cover }
+    .tile .meta{ padding:12px 12px 14px }
+    .meta h3{ margin:0 0 6px; font-size:18px }
+    .meta p{ margin:0; color:#cbd5e1 }
+
+    .brochure-section { background:#162543; border-radius:14px; border:1px solid #22304a; padding:32px 20px 28px; margin:40px auto; max-width:700px; box-shadow: 0 4px 32px rgba(0,0,0,0.09);}
+    .brochure-section img { width:88px; display:block; margin:0 auto 24px; }
+    .brochure-btn { display:inline-block; background:#22c55e; color:#062b14; font-weight:700; padding:14px 28px; border-radius:10px; text-decoration:none; font-size:18px; margin:18px auto 0; }
+    .brochure-btn:hover { background:#18a348; }
+    .brochure-section .info { color:#a8b3cf; display:block; margin:16px 0 0;}
+    .brochure-section iframe {margin-top:25px; border: 1px solid #22304a; border-radius:10px; width:100%; min-height:410px; background-color:white;}
+
+    .foot{ margin:40px auto 20px; max-width:1200px; padding:0 20px; color:#94a3b8; text-align:center }
+
+    ul.brochure-list {
+      list-style:none; padding-left:0; max-width:400px; margin:20px auto 0; color:#94a3b8;
+    }
+    ul.brochure-list li {
+      margin-bottom:8px;
+    }
+    ul.brochure-list li a {
+      color:#22c55e; text-decoration:none; font-weight:600;
+    }
+    ul.brochure-list li a:hover {
+      text-decoration:underline;
+    }
+
+    /* Lightbox styles */
+    #lightbox {
+      display:none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    #lightbox[aria-hidden="false"] {
+      display: flex;
+    }
+    #lightbox-close, #lightbox-prev, #lightbox-next {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      padding: 0 20px;
+      user-select: none;
+    }
+    #lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 4rem;
+      line-height: 1;
+    }
+    #lightbox-prev, #lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 100%;
+      background: none;
+      color: white;
+    }
+    #lightbox-prev { left: 10px; }
+    #lightbox-next { right: 10px; }
+    #lightbox-img {
+      max-width: 90vw;
+      max-height: 80vh;
+      box-shadow: 0 0 30px #000;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    @media (max-width:900px){ .grid{ grid-template-columns:1fr } .brochure-section{padding:16px 5vw 12px;} .brochure-section iframe{min-height:260px;} }
+    @media (prefers-reduced-motion: reduce){ .carousel{ scroll-behavior:auto } }
+  </style>
+</head>
+<body>
+
+  <!-- Splash logo -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__logo">
+      <img src="assets/logo.png" alt="Pratham Developers logo" onerror="this.remove();">
+    </div>
+  </div>
+
+  <header>
+    <div class="bar">
+      <strong>Pratham Developers</strong>
+      <nav>
+        <a href="#featured">Featured</a>
+        <a href="#projects">Projects</a>
+        <a href="#brochure" id="nav-brochure">Brochure</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <h1>Development, Construction & Consulting</h1>
+    <p>Delivering more than 18 projects over 20+ years in residential, commercial, and mixed-use development.</p>
+    <div class="stats">
+      <div class="stat"><strong>20+ years</strong><br/>Experience</div>
+      <div class="stat"><strong>18+ projects</strong><br/>Delivered</div>
+      <div class="stat"><strong>Consulting</strong><br/>EPC & PMC</div>
+    </div>
+  </main>
+
+  <section id="featured" class="section">
+    <h2>Featured Projects</h2>
+    <div class="carousel-wrap" role="region" aria-label="Featured projects carousel">
+      <div class="controls">
+        <button class="ctrl" id="prev" aria-label="Previous project">‹</button>
+        <button class="ctrl" id="next" aria-label="Next project">›</button>
+      </div>
+      <div class="carousel" id="carousel" aria-live="polite"></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div role="tablist" aria-label="Project categories" class="tabs" id="tabs">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="panel-all" id="tab-all" data-cat="All">All</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-res" id="tab-res" data-cat="Residential">Residential</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-com" id="tab-com" data-cat="Commercial">Commercial</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-mix" id="tab-mix" data-cat="Mixed-use">Mixed‑use</button>
+    </div>
+    <div id="panel-all" role="tabpanel" aria-labelledby="tab-all">
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="brochure" class="brochure-section">
+    <img src="assets/logo.png" alt="Pratham Developers logo">
+    <h2 style="text-align:center;margin-top:0;">Company Brochure</h2>
+    <div style="text-align:center;">
+      <a href="assets/brochure.pdf" target="_blank" download class="brochure-btn">Download Brochure (PDF)</a>
+    </div>
+    <span class="info" style="display:block;text-align:center;">Can’t view below? Click "Download Brochure".</span>
+    <iframe src="assets/brochure.pdf"></iframe>
+
+    <h3 style="margin-top:32px; color:#cbd5e1; text-align:center;">Download Other Brochures</h3>
+    <ul class="brochure-list">
+      <li><a href="assets/strej_reality.pdf" download>Strej Reality Brochure</a></li>
+      <li><a href="assets/urban_homes.pdf" download>Urban Homes Brochure</a></li>
+      <li><a href="assets/sunrise_villas.pdf" download>Sunrise Villas Brochure</a></li>
+      <!-- Add more brochures here -->
+    </ul>
+  </section>
+
+  <section id="contact" class="section card">
+  <h2>Contact</h2>
+  <p>Phone: <a href="tel:+919519515595">+91 9519515595</a></p>
+  <p>Email: <a href="mailto:prathamdevelopers21@gmail.com">prathamdevelopers21@gmail.com</a></p>
+</section>
+
+
+  <div class="foot">© <span id="y"></span> Pratham Developers</div>
+
+  <div id="lightbox" aria-hidden="true">
+    <button aria-label="Close" id="lightbox-close">×</button>
+    <button aria-label="Previous" id="lightbox-prev">‹</button>
+    <img id="lightbox-img" src="" alt="" />
+    <button aria-label="Next" id="lightbox-next">›</button>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Splash fadeout
+    const splash = document.getElementById('splash');
+    const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(()=> splash.classList.add('splash--hide'), prefersReduce ? 300 : 1200);
+
+    // Projects data with updated categories and locations/years
+    const projects = [
+      {
+        name:"Narayan Heights",
+        category:"Mixed-use",
+        year:'Ongoing',
+        type:"Commercial & Residential",
+        location:"College Corner, Sangli",
+        featured:true,
+        hero:"assets/narayanheights.png",
+        images: [
+          { src:"assets/narayanheights.png", alt:"Front view of Narayan Heights" },
+          { src:"assets/narayanheights1.png", alt:"Lobby of Narayan Heights" },
+          { src:"assets/narayanheights2.png", alt:"Amenities at Narayan Heights" }
+        ]
+      },
+      {
+        name:"Pratham Prasad Gardens",
+        category:"Residential",
+        year:'Ongoing',
+        type:"Residential",
+        location:"Fulewadi, Kolhapur",
+        featured:true,
+        hero:"assets/pp.png",
+        images: [
+          { src:"assets/pp.png", alt:"Pratham Prasad Gardens" }
+        ]
+      },
+      {
+        name:"Genesis Plaza",
+        category:"Residential",
+        year:2025,
+        type:"Residential",
+        location:"Ram Mangal, Csiber Chowk",
+        featured:false,
+        images: [
+          { src:"assets/gp.png", alt:"Genesis Plaza building" }
+        ]
+      },
+      {
+        name:"Pratham Residency",
+        category:"Residential",
+        year:2024,
+        type:"Residential",
+        location:"Pitali Ganpati, Kolhapur",
+        featured:false,
+        images: [
+          { src:"assets/pr.png", alt:"Pratham Residency building" }
+        ]
+      }
+    ];
+
+    // Featured carousel setup
+    const carousel = document.getElementById('carousel');
+    const featured = projects.filter(p => p.featured && p.hero);
+    featured.forEach((p, i) => {
+      const fig = document.createElement('figure');
+      fig.className = 'slide';
+      const img = document.createElement('img');
+      img.src = p.hero; img.alt = p.images[0].alt || p.name; img.width = 1600; img.height = 900; if(i>0) img.loading='lazy';
+      fig.appendChild(img);
+      const cap = document.createElement('figcaption');
+      cap.className = 'caption';
+      cap.innerHTML = `<span>${p.name}</span><span>${p.type}</span>`;
+      fig.appendChild(cap);
+      carousel.appendChild(fig);
+    });
+    const slides = Array.from(carousel.children);
+    const dots = document.getElementById('dots');
+    let idx = 0;
+    slides.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i===0 ? ' is-active' : '');
+      dots.appendChild(d);
+    });
+    function goto(i){
+      idx = (i + slides.length) % slides.length;
+      carousel.scrollTo({ left: slides[idx].offsetLeft, behavior: prefersReduce ? 'auto' : 'smooth' });
+      Array.from(dots.children).forEach((d,di)=> d.classList.toggle('is-active', di===idx));
+    }
+    document.getElementById('prev').addEventListener('click', ()=> goto(idx-1));
+    document.getElementById('next').addEventListener('click', ()=> goto(idx+1));
+    carousel.addEventListener('scroll', () => {
+      const mid = carousel.scrollLeft + carousel.clientWidth/2;
+      const i = slides.findIndex(s => s.offsetLeft <= mid && (s.offsetLeft + s.clientWidth) > mid);
+      if(i>=0 && i!==idx){ idx = i; Array.from(dots.children).forEach((d,di)=> d.classList.toggle('is-active', di===idx)); }
+    }, { passive:true });
+
+    // Render grid with lightbox trigger
+    const grid = document.getElementById('grid');
+    function renderGrid(category='All'){
+      grid.innerHTML = '';
+      projects
+        .filter(p => category==='All' || p.category===category)
+        .forEach((p,i) => {
+          const card = document.createElement('article');
+          card.className = 'tile';
+          card.setAttribute('tabindex','0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Open gallery for ${p.name}`);
+          card.innerHTML = `
+            <img src="${p.images[0].src}" alt="${p.images[0].alt}" loading="lazy" width="1200" height="800">
+            <div class="meta">
+              <h3>${p.name}</h3>
+              <p>${p.type} · ${p.location} · ${p.year}</p>
+            </div>`;
+          card.addEventListener('click', () => openLightbox(i));
+          card.addEventListener('keydown', e => {
+            if(e.key === 'Enter' || e.key === ' ') {
+              openLightbox(i);
+              e.preventDefault();
+            }
+          });
+          grid.appendChild(card);
+        });
+    }
+    renderGrid();
+
+    // Lightbox controls and state
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+
+    let currentProjectIndex = 0;
+    let currentImageIndex = 0;
+
+    function openLightbox(projectIndex){
+      currentProjectIndex = projectIndex;
+      currentImageIndex = 0;
+      updateLightboxImage();
+      lightbox.style.display = 'flex';
+      lightbox.setAttribute('aria-hidden', 'false');
+      lbClose.focus();
+    }
+
+    function closeLightbox(){
+      lightbox.style.display = 'none';
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    function updateLightboxImage(){
+      const imgData = projects[currentProjectIndex].images[currentImageIndex];
+      lbImg.src = imgData.src;
+      lbImg.alt = imgData.alt;
+    }
+
+    function nextImage(){
+      currentImageIndex = (currentImageIndex + 1) % projects[currentProjectIndex].images.length;
+      updateLightboxImage();
+    }
+
+    function prevImage(){
+      currentImageIndex = (currentImageIndex - 1 + projects[currentProjectIndex].images.length) % projects[currentProjectIndex].images.length;
+      updateLightboxImage();
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbNext.addEventListener('click', nextImage);
+    lbPrev.addEventListener('click', prevImage);
+
+    document.addEventListener('keydown', (e) => {
+      if(lightbox.style.display === 'flex'){
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowRight') nextImage();
+        if(e.key === 'ArrowLeft') prevImage();
+      }
+    });
+
+    // Tabs filtering
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    tabs.forEach(t => t.addEventListener('click', e => {
+      const cat = t.dataset.cat;
+      tabs.forEach(b => b.setAttribute('aria-selected', String(b===t)));
+      renderGrid(cat);
+      t.focus();
+    }));
+    document.getElementById('tabs').addEventListener('keydown', e => {
+      const i = tabs.findIndex(t => t.getAttribute('aria-selected')==='true');
+      if(e.key==='ArrowRight'){ e.preventDefault(); (tabs[i+1]||tabs[0]).click(); }
+      if(e.key==='ArrowLeft'){ e.preventDefault(); (tabs[i-1]||tabs[tabs.length-1]).click(); }
+      if(e.key==='Home'){ e.preventDefault(); tabs[0].click(); }
+      if(e.key==='End'){ e.preventDefault(); tabs[tabs.length-1].click(); }
+    });
+
+    // Smooth scroll for brochure link + active highlight
+    document.getElementById('nav-brochure').addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('brochure').scrollIntoView({behavior:"smooth"});
+      Array.from(document.querySelectorAll('nav a')).forEach(a=>a.classList.remove('active'));
+      this.classList.add('active');
+    });
+  </script>
+</body>
+</html>
